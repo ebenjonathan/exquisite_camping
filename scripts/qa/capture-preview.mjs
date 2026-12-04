@@ -1,0 +1,16 @@
+import { chromium } from 'playwright-core'
+const [base, out] = process.argv.slice(2)
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] })
+const page = await browser.newPage({ viewport: { width: 2240, height: 1072 } })
+await page.goto(`${base}/build-your-experience?preset=red-blush-romantic`, { waitUntil: 'networkidle', timeout: 120000 })
+await page.waitForFunction(() => typeof window.__ecSetView === 'function', null, { timeout: 120000 })
+await page.waitForTimeout(2500)
+await page.evaluate(() => window.__ecSetView([-3.1, 2.15, 6.4], [0.35, 0.85, 0.9], 40))
+await page.waitForTimeout(2500)
+await page.addStyleTag({ content: '[aria-label="Camera view"],[aria-label="Scene options"],button[aria-label="Reset camera"],p[aria-hidden="true"]{visibility:hidden!important}' })
+await page.waitForTimeout(300)
+const box = await page.locator('canvas').first().boundingBox()
+const w = 1600, h = 1000
+await page.screenshot({ path: out, type: 'jpeg', quality: 84, clip: { x: box.x + (box.width - w) / 2, y: box.y + (box.height - h) / 2, width: w, height: h } })
+console.log('box', JSON.stringify(box))
+await browser.close()

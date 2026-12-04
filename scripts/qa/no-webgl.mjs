@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core'
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis'] })
+const page = await browser.newPage({ viewport: { width: 1280, height: 860 } })
+await page.goto(process.argv[2] + '/build-your-experience?preset=pink-celebration', { waitUntil: 'networkidle' })
+await page.waitForTimeout(1500)
+const msg = await page.locator("text=3D preview isn't available").count()
+const canvas = await page.locator('canvas').count()
+await page.click('nav[aria-label="Builder steps"] button:has-text("Bedding")')
+await page.click('fieldset:has(legend:text-is("Throw blanket")) label:has-text("Green")')
+const sum = await page.locator('details summary').click().then(() => page.locator('details').innerText())
+await page.screenshot({ path: 'nogl.png' })
+console.log(JSON.stringify({ fallbackMessage: msg === 1, canvas, controlsWork: /Throw blanket\s*·\s*Green/.test(sum) }))
+await browser.close()

@@ -1,82 +1,66 @@
-import { FOOTER_CONTACT_INFO, FOOTER_LINKS, SOCIALS } from '@/constants'
-import Image from 'next/image'
 import Link from 'next/link'
-import React from 'react'
+import { BUSINESS, FOOTER_CONTACT_INFO, FOOTER_LINKS, SOCIALS } from '@/constants'
+import Logo from './Logo'
+import { IconFacebook, IconInstagram } from './ui/Icons'
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="flexCenter mb-24">
-      <div className="padding-container max-container flex w-full flex-col gap-14">
-        <div className="flex flex-col items-start justify-center gap-[10%] md:flex-row">
-          <Link href="/" className="mb-10">
-            <Image src="hilink-logo.svg" alt="logo" width={74} height={29}/>
+    <footer className="bg-bush-900 text-canvas-100">
+      <div className="shell grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
+        <div className="lg:col-span-4">
+          <Link href="/" className="focus-ring inline-block rounded-sm" aria-label="Exquisite Camping ZW, home">
+            <Logo variant="stacked" onDark width={190} />
           </Link>
-
-          <div className='flex flex-wrap gap-10 sm:justify-between md:flex-1'>
-            {FOOTER_LINKS.map((columns) => (
-              <FooterColumn title={columns.title}>
-                <ul className="regular-14 flex flex-col gap-4 text-gray-30">
-                  {columns.links.map((link) => (
-                    <Link href="/" key={link}>
-                      {link}
-                    </Link>
-                  ))}
-                </ul>
-              </FooterColumn>
+          <p className="t-small mt-6 max-w-xs text-canvas-100/75">
+            Styled glamping, picnics and outdoor occasions in {BUSINESS.location}. We set up, you relax.
+          </p>
+          <ul className="mt-6 flex gap-2">
+            {SOCIALS.links.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${BUSINESS.name} on ${s.label}`}
+                  className="focus-ring flex h-11 w-11 items-center justify-center rounded-full border border-canvas-100/20 text-canvas-100 transition-colors hover:border-canvas-100/60">
+                  {s.label === 'Instagram' ? <IconInstagram /> : <IconFacebook />}
+                </a>
+              </li>
             ))}
-
-            <div className="flex flex-col gap-5">
-              <FooterColumn title={FOOTER_CONTACT_INFO.title}>
-                {FOOTER_CONTACT_INFO.links.map((link) => (
-                  <Link
-                    href="/"
-                    key={link.label}
-                    className="flex gap-4 md:flex-col lg:flex-row"
-                  >
-                    <p className="whitespace-nowrap">
-                      {link.label}:
-                    </p>
-                    <p className="medium-14 whitespace-nowrap text-blue-70">
-                      {link.value}
-                    </p>
-                  </Link>
-                ))}
-              </FooterColumn>
-            </div>
-
-            <div className="flex flex-col gap-5">
-              <FooterColumn title={SOCIALS.title}>
-                <ul className="regular-14 flex gap-4 text-gray-30">
-                  {SOCIALS.links.map((link) => (
-                    <Link href="/" key={link}>
-                      <Image src={link} alt="logo" width={24} height={24} />
-                    </Link>
-                  ))}
-                </ul>
-              </FooterColumn>
-            </div>
-          </div>
+          </ul>
         </div>
 
-        <div className="border bg-gray-20" />
-        <p className="regular-14 w-full text-center text-gray-30">2023 Hilink | All rights reserved</p>
+        {FOOTER_LINKS.map((col) => (
+          <div key={col.title} className="lg:col-span-2">
+            <h2 className="t-eyebrow text-canvas-300">{col.title}</h2>
+            <ul className="mt-5 flex flex-col gap-3">
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className="focus-ring rounded-sm text-[15px] text-canvas-100/80 transition-colors hover:text-canvas-50">{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <div className="lg:col-span-4">
+          <h2 className="t-eyebrow text-canvas-300">{FOOTER_CONTACT_INFO.title}</h2>
+          <ul className="mt-5 flex flex-col gap-3">
+            {FOOTER_CONTACT_INFO.links.map((l) => (
+              <li key={l.label} className="flex gap-3 text-[15px]">
+                <span className="w-20 shrink-0 text-canvas-100/60">{l.label}</span>
+                {l.href ? (
+                  <a href={l.href} className="focus-ring rounded-sm text-canvas-50 hover:underline" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.value}</a>
+                ) : (
+                  <span className="text-canvas-50">{l.value}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-canvas-100/10">
+        <div className="shell flex flex-col gap-2 py-6 text-sm text-canvas-100/60 sm:flex-row sm:justify-between">
+          <p>© {new Date().getFullYear()} {BUSINESS.name}</p>
+          <p>{BUSINESS.tagline}</p>
+        </div>
       </div>
     </footer>
   )
 }
-
-type FooterColumnProps = {
-  title: string;
-  children: React.ReactNode;
-}
-
-const FooterColumn = ({ title, children }: FooterColumnProps) => {
-  return (
-    <div className="flex flex-col gap-5">
-      <h4 className="bold-18 whitespace-nowrap">{title}</h4>
-      {children}
-    </div>
-  )
-}
-
-export default Footer

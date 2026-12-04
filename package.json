@@ -1,25 +1,37 @@
 {
-  "name": "travel_app",
+  "name": "exquisite-camping-zw",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "tsx --test tests/*.test.ts",
+    "qa:serve": "node scripts/qa/serve-out.mjs out 3200",
+    "qa:smoke": "node scripts/qa/smoke.mjs http://localhost:3200",
+    "qa:builder": "node scripts/qa/builder-functional.mjs http://localhost:3100",
+    "qa:no-webgl": "node scripts/qa/no-webgl.mjs http://localhost:3200",
+    "qa:compare": "node scripts/qa/reference-compare.mjs http://localhost:3100 . \"\" evening"
   },
   "dependencies": {
+    "@react-three/drei": "^9.117.3",
+    "@react-three/fiber": "^8.17.10",
+    "next": "13.5.4",
     "react": "^18",
     "react-dom": "^18",
-    "next": "13.5.4"
+    "three": "^0.170.0"
   },
   "devDependencies": {
-    "typescript": "^5",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "@types/three": "^0.170.0",
     "autoprefixer": "^10",
+    "playwright-core": "^1.48.2",
     "postcss": "^8",
-    "tailwindcss": "^3"
+    "tailwindcss": "^3",
+    "tsx": "^4.19.2",
+    "typescript": "^5"
   }
 }

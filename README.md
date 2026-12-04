@@ -1,450 +1,177 @@
-<div align="center">
-  <br />
-    <a href="https://youtu.be/cuzw4vL1z5E?feature=shared" target="_blank">
-      <img src="https://github.com/adrianhajdin/travel_ui_ux/assets/151519281/c72ebf75-847d-4a98-8f8a-24be02dac752" alt="Project Banner">
-    </a>
-  <br />
+# Exquisite Camping ZW
 
-  <div>
-    <img src="https://img.shields.io/badge/-Typescript-black?style=for-the-badge&logoColor=white&logo=typescript&color=3178C6" alt="typescript" />
-    <img src="https://img.shields.io/badge/-Next_JS-black?style=for-the-badge&logoColor=white&logo=nextdotjs&color=000000" alt="nextdotjs" />
-    <img src="https://img.shields.io/badge/-Tailwind_CSS-black?style=for-the-badge&logoColor=white&logo=tailwindcss&color=06B6D4" alt="tailwindcss" />
-  </div>
+Website for Exquisite Camping ZW, a glamping and outdoor experiences business in Harare, Zimbabwe. They set up styled tents, picnics and occasion setups (birthdays, anniversaries, proposals, group and corporate outings) at partner venues such as Haka Game Park and Wingate Powerboat Club, or at a customer's own location.
 
-  <h3 align="center">Travel Website</h3>
+The site answers the questions customers ask before booking (what's included, how much it costs, where it happens, what the terms are), lets them design their own setup in 3D, and turns that interest into a WhatsApp enquiry. There is no online payment or booking system. Bookings are confirmed by the business over WhatsApp.
 
-   <div align="center">
-     Build this project step by step with our detailed tutorial on <a href="https://www.youtube.com/@javascriptmastery/videos" target="_blank"><b>JavaScript Mastery</b></a> YouTube. Join the JSM family!
-    </div>
-</div>
+Live site: <https://ebenjonathan.github.io/exquisite-camping-zw/>
 
-## 📋 <a name="table">Table of Contents</a>
+- Design system: [DESIGN.md](DESIGN.md)
+- QA report and visual comparison with the business photos: [docs/QA-REPORT.md](docs/QA-REPORT.md)
 
-1. 🤖 [Introduction](#introduction)
-2. ⚙️ [Tech Stack](#tech-stack)
-3. 🔋 [Features](#features)
-4. 🤸 [Quick Start](#quick-start)
-5. 🕸️ [Snippets](#snippets)
-6. 🔗 [Links](#links)
-7. 🚀 [More](#more)
+## Pages
 
-## 🚨 Tutorial
+| Route | What it is |
+| --- | --- |
+| `/` | Home: photographic hero, how it works, experiences, packages, 3D builder preview, gallery, locations, a guest review summary |
+| `/experiences` | The eight kinds of experience, each linked to its packages, photos and (where available) a 3D preset |
+| `/packages` | All nine packages with inclusions and prices, plus the pricing breakdown (`#pricing`): package, extras, venue entrance, venue activities |
+| `/build-your-experience` | The 3D glamping builder |
+| `/locations` | Partner venues with indicative venue fees and activities, and custom locations |
+| `/gallery` | Real business photos, filterable by category (`?category=birthdays`), with a lightbox |
+| `/about` | Business story and what guests can expect |
+| `/blog` | Journal: 10 articles in 4 categories (`/blog/category/<key>`, `/blog/<slug>`) |
+| `/faqs` | Questions and answers (with `FAQPage` structured data) |
+| `/book` | Booking enquiry form that opens WhatsApp. Pre-fills from `?package=<id>&occasion=<occasion>` |
+| `/policies` | Booking times, deposit, cancellations, weather, venue fees, support |
+| `/contact` | WhatsApp, phone, socials and booking hours |
 
-This repository contains the code corresponding to an in-depth tutorial available on our YouTube channel, <a href="https://www.youtube.com/@javascriptmastery/videos" target="_blank"><b>JavaScript Mastery</b></a>. 
+## The 3D glamping builder
 
-If you prefer visual learning, this is the perfect resource for you. Follow our tutorial to learn how to build projects like these step-by-step in a beginner-friendly manner!
+Customers start from one of three presets based on real setups (or a basic setup), change anything across 11 steps, see it in 3D, and send the full configuration to the business on WhatsApp with a reference code.
 
-<a href="https://youtu.be/cuzw4vL1z5E?feature=shared" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/1736fca5-a031-4854-8c09-bc110e3bc16d" /></a>
+**What it models.** The business's actual tent is an **inflatable air-beam canvas tent** (cream canvas over thick inflatable beams, rectangular floor, low pitched roof, front panel that rolls up to the eave, grid windows with tan straps), not a bell tent. The furniture is what the photos show: a raised double air bed, **flocked inflatable reclining loungers** with black bases, khaki butterfly chairs, black X-frame tables, a black tray coffee table, a slatted roll-top table, shag rugs, floor pillows, woven baskets, letter boards, garlands, balloons, mushroom lamps and lanterns.
 
-## <a name="introduction">🤖 Introduction</a>
+### Features
 
-Built with Next.js, TailwindCSS, and TypeScript, this landing page not only looks great but also serves as a hands-on project to reinforce one's understanding of these technologies.
+- Standard and large tent with their own proportions, bays and windows.
+- 11 steps: tent, beds (with a bed-left / bed-right layout), bedding and colours, seating and furniture, rugs, flowers and decorations, balloons and lighting, comfort, entertainment, treats, optional experiences. A final review step follows.
+- Live 3D updates for every selection: colours, prints, quantities, balloon placements, letter-board text and light-up letters.
+- Camera: orbit, zoom, pan; angled, front, side, inside and top-down (roof hidden) views; reset. Day/evening, front open/closed and trees on/off toggles.
+- Click any object in the scene to jump to its step.
+- Spatial rules: furniture never overlaps or floats; beds, loungers and the bedside table share the back wall (shown as a meter); lamps and other table items need a free table; the entrance stays clear; the gas cooker and braai go in a separate safety zone at least 3 m from the tent and 1.5 m from seating. Impossible choices are disabled with a reason.
+- Live summary, availability tags (Confirmed / Stock to confirm / Ask us), prices only where the business has published one, otherwise "Custom quotation required".
+- Enquiry form (name, WhatsApp, date, day/night, guests, venue, occasion, notes) that opens WhatsApp to +263 77 962 9600 with the whole setup, the preset name, the reference code and a share link. It never claims the booking is confirmed.
+- Saved on the device, shareable link (`#c=…`), downloadable image, reset with undo.
+- Falls back to a photo with working controls when WebGL is unavailable. Low-power mode on phones and low-core devices.
 
-If you're getting started and need assistance or face any bugs, join our active Discord community with over 27k+ members. It's a place where people help each other out.
+### Architecture
 
-<a href="https://discord.com/invite/n6EdbFJ" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/618f4872-1e10-42da-8213-1d69e486d02e" /></a>
-
-## <a name="tech-stack">⚙️ Tech Stack</a>
-
-- Next.js
-- Tailwind CSS
-
-## <a name="features">🔋 Features</a>
-
-👉 **Appealing Hero Section**: Visually striking hero section that captures attention and sets the tone for the website
-
-👉 **Camp Exploration Section**: Showcase various camps in a dedicated section, allowing users to explore different options.
-
-👉 **Engaging Travel Guide Section**: A compelling travel guide section with informative content and captivating visuals.
-
-👉 **Feature-Rich Section**: A complex and feature-rich section offering advanced functionalities or in-depth information.
-
-👉 **Call to Action for Mobile Apps**: A call-to-action section encouraging users to explore the mobile app version, complete with download links.
-
-👉 **Footer**: Comprehensive footer section containing site and social media links for easy navigation and connectivity.
-
-and many more, including code architecture and reusability 
-
-## <a name="quick-start">🤸 Quick Start</a>
-
-Follow these steps to set up the project locally on your machine.
-
-**Prerequisites**
-
-Make sure you have the following installed on your machine:
-
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en)
-- [npm](https://www.npmjs.com/) (Node Package Manager)
-
-**Cloning the Repository**
-
-```bash
-git clone https://github.com/adrianhajdin/travel_ui_ux.git
-cd travel_ui_ux
+```text
+data/builder/
+  inventory.ts      Every selectable item: id, name, step, description, 3D model, placement zone,
+                    colours, max quantity, availability, price, group, requirements, footprint
+  colours.ts        Colours (confirmed vs photo-observed), duvets, cushion prints, rugs, garlands
+  tents.ts          Tent dimensions and features (confirmed) and clearances
+  presets.ts        The three photo-referenced presets
+lib/builder/
+  config.ts         The serialisable configuration and sanitising
+  layout.ts         Spatial engine: config -> placed objects, surfaces, issues (pure, unit-tested)
+  rules.ts          What can be added (limits and reasons), tent switching, group/requirement logic
+  summary.ts        Summary, pricing, reference code, share-link encoding, WhatsApp message
+components/builder/
+  BuilderApp.tsx    Page state, steps, presets, persistence, sharing
+  Steps.tsx         Step content, driven by the inventory
+  SceneViewport.tsx Lazy-loads the 3D scene, WebGL detection, toolbar, fallback
+  scene/            React Three Fiber scene: Tent, Furniture, Decor, Environment, textures, geometry
 ```
 
-**Installation**
+The 3D models are procedural three.js geometry with procedural canvas textures, built in code from the reference photos. There are no downloads of models, HDRIs or images. Swapping a component in `components/builder/scene/` for a Blender-made GLB is possible without touching the inventory or rules.
 
-Install the project dependencies using npm:
+**Updating the inventory.** Change `data/builder/inventory.ts`:
+
+- Confirm an item: set `availability: 'confirmed'`.
+- Add a price: `price: { amount: 25, unit: 'per booking' }`. It then appears in the summary and message.
+- Change stock: `maxQty`. The spatial rules still cap what physically fits.
+- Add a request-only idea: add an item with `step: 'extras'`, `placement: 'none'`.
+- Confirm colours: move ids from the `*_OBSERVED` to the `*_CONFIRMED` lists in `colours.ts`.
+- Correct tent sizes: edit `data/builder/tents.ts`. The model, rules and capacity meter all follow.
+
+A new item with a new 3D model needs a component in `components/builder/scene/` and a case in `PlacedModel` (`Scene.tsx`). A new placement spot needs a few lines in `layout.ts`. Run `npm test` afterwards: the tests check every preset and a maxed-out configuration for overlaps, wall and entrance clearance, floating objects and safety distances.
+
+**Confirmed data.** The business confirmed the tent and furniture dimensions, the stock seen in the photos, the pink, blush and orange textiles, the pink, white and black balloons, and the published prices (December 2026). Only the projector ($30) and braai ($5) carry a price; everything else shows "Custom quotation required". See [docs/QA-REPORT.md](docs/QA-REPORT.md) §5.
+
+## Rest of the site (unchanged business logic)
+
+- **Packages and pricing**: nine packages and the separate breakdown of extras, venue entrance fees and venue activities, all from `constants/index.ts`.
+- **Booking enquiry form** on `/book`: same fields, WhatsApp message and pre-fill as before; shows the booking times and the deposit and cancellation terms (with the separate proposal/birthday terms) before sending.
+- **Booking policies**: one source of truth in `constants/index.ts`, reused by `/policies`, the booking form, FAQs and the journal.
+- **WhatsApp everywhere**: floating button on every page except the builder (which has its own), plus package, support and general enquiry links.
+- **SEO**: per-page titles, descriptions, canonical URLs and Open Graph; `LocalBusiness`, `BreadcrumbList`, `FAQPage`, `OfferCatalog` and `BlogPosting` structured data; `sitemap.xml` listing every route; `robots.txt`.
+- **Photography**: only genuine business photos (`lib/photos.ts`), served at two sizes with `srcset`.
+
+## Tech stack
+
+- [Next.js 13.5](https://nextjs.org/) (App Router), exported as a static site
+- React 18, TypeScript 5, Tailwind CSS 3
+- [three.js](https://threejs.org/) 0.170 with [React Three Fiber](https://r3f.docs.pmnd.rs/) 8 and drei 9 (builder only, lazy-loaded)
+- Fonts: Fraunces and Manrope via `next/font` (self-hosted at build time)
+- Dev: `tsx` for unit tests, `playwright-core` for browser QA (uses your installed Chrome)
+
+There is no database, CMS, analytics or third-party API.
+
+## Getting started
+
+You need Node.js 18 or later and npm.
 
 ```bash
+git clone https://github.com/ebenjonathan/exquisite-camping-zw.git
+cd exquisite-camping-zw
 npm install
-```
-
-**Running the Project**
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the project.
+The site runs at [http://localhost:3000](http://localhost:3000).
 
-## <a name="snippets">🕸️ Snippets</a>
+`.npmrc` sets `legacy-peer-deps=true`. React Three Fiber lists optional Expo peers that npm's resolver otherwise rejects. Keep it, or `npm ci` will fail in CI.
 
-<details>
-<summary><code>constants.index.ts</code></summary>
+## Environment variables
 
-```typescript
-// NAVIGATION
-export const NAV_LINKS = [
-  { href: '/', key: 'home', label: 'Home' },
-  { href: '/', key: 'how_hilink_work', label: 'How Hilink Work?' },
-  { href: '/', key: 'services', label: 'Services' },
-  { href: '/', key: 'pricing ', label: 'Pricing ' },
-  { href: '/', key: 'contact_us', label: 'Contact Us' },
-];
+Nothing is needed for local development. Two optional variables control where the site thinks it lives. Both are read at build time.
 
-// CAMP SECTION
-export const PEOPLE_URL = [
-  '/person-1.png',
-  '/person-2.png',
-  '/person-3.png',
-  '/person-4.png',
-];
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_BASE_PATH` | empty | Sub-path the site is served from, e.g. `/exquisite-camping-zw` on GitHub Pages. Leave empty for a root domain. |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.exquisitecamping.co.zw` | Public URL including any base path. Used for canonical URLs, Open Graph tags, the sitemap and robots.txt. |
 
-// FEATURES SECTION
-export const FEATURES = [
-  {
-    title: 'Real maps can be offline',
-    icon: '/map.svg',
-    variant: 'green',
-    description:
-      'We provide a solution for you to be able to use our application when climbing, yes offline maps you can use at any time there is no signal at the location',
-  },
-  {
-    title: 'Set an adventure schedule',
-    icon: '/calendar.svg',
-    variant: 'green',
-    description:
-      "Schedule an adventure with friends. On holidays, there are many interesting offers from Hilink. That way, there's no more discussion",
-  },
-  {
-    title: 'Technology using augment reality',
-    icon: '/tech.svg',
-    variant: 'green',
-    description:
-      'Technology uses augmented reality as a guide to your hiking trail in the forest to the top of the mountain. Already supported by the latest technology without an internet connection',
-  },
-  {
-    title: 'Many new locations every month',
-    icon: '/location.svg',
-    variant: 'orange',
-    description:
-      'Lots of new locations every month, because we have a worldwide community of climbers who share their best experiences with climbing',
-  },
-];
+## Scripts
 
-// FOOTER SECTION
-export const FOOTER_LINKS = [
-  {
-    title: 'Learn More',
-    links: [
-      'About Hilink',
-      'Press Releases',
-      'Environment',
-      'Jobs',
-      'Privacy Policy',
-      'Contact Us',
-    ],
-  },
-  {
-    title: 'Our Community',
-    links: ['Climbing xixixi', 'Hiking hilink', 'Hilink kinthill'],
-  },
-];
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server on port 3000 |
+| `npm run build` | Builds and exports static HTML to `out/` |
+| `npm test` | Unit tests for the spatial engine, rules, pricing, message and share links |
+| `npm run qa:serve` | Serves `out/` on port 3200 with clean URLs |
+| `npm run qa:smoke` | Checks every route of the served export at 390 px and 1440 px (needs `qa:serve`) |
+| `npm run qa:no-webgl` | Checks the builder's no-WebGL fallback (needs `qa:serve`) |
+| `npm run qa:builder` | End-to-end builder test (needs `next dev -p 3100`; pass a width and height to test other screens, e.g. `node scripts/qa/builder-functional.mjs http://localhost:3100 390 844`) |
+| `npm run qa:compare` | Renders each preset from its photo's viewpoint and writes side-by-side comparisons to `docs/qa/` (needs `next dev -p 3100`) |
 
-export const FOOTER_CONTACT_INFO = {
-  title: 'Contact Us',
-  links: [
-    { label: 'Admin Officer', value: '123-456-7890' },
-    { label: 'Email Officer', value: 'hilink@akinthil.com' },
-  ],
-};
+The `qa:builder` and `qa:compare` scripts use two development-only hooks (`window.__ecSetView`, `window.__ecProject`) to set the camera and find objects on screen. They are not active in production builds. QA scripts need Google Chrome installed.
 
-export const SOCIALS = {
-  title: 'Social',
-  links: [
-    '/facebook.svg',
-    '/instagram.svg',
-    '/twitter.svg',
-    '/youtube.svg',
-    '/wordpress.svg',
-  ],
-};
+## Deployment
+
+The site is a static export (`output: 'export'` in `next.config.js`), so `npm run build` produces a plain `out/` folder.
+
+### GitHub Pages (current)
+
+Every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds with `NEXT_PUBLIC_BASE_PATH=/exquisite-camping-zw` and the matching site URL, then deploys `out/` to GitHub Pages. In the repository settings, Pages must be set to deploy from **GitHub Actions**.
+
+To test a GitHub Pages build locally, in PowerShell:
+
+```powershell
+$env:NEXT_PUBLIC_BASE_PATH='/exquisite-camping-zw'
+$env:NEXT_PUBLIC_SITE_URL='https://ebenjonathan.github.io/exquisite-camping-zw'
+npm run build
 ```
 
-</details>
+Then serve `out/` under `/exquisite-camping-zw/`.
 
-<details>
-<summary><code>globals.css</code></summary>
+### Moving to the real domain
 
-```typescript
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+Add the domain in the GitHub Pages settings, or deploy `out/` to another static host. For a root domain, build with `NEXT_PUBLIC_BASE_PATH` empty and `NEXT_PUBLIC_SITE_URL=https://www.exquisitecamping.co.zw`. Pages are exported as files like `out/blog/haka-game-park-guide.html`. GitHub Pages, Netlify, Vercel and Cloudflare Pages serve them at clean URLs; plain Apache or Nginx needs a rewrite rule or `trailingSlash: true`.
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+## Project notes
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Inter;
-}
-
-@layer utilities {
-  .btn_white { 
-    @apply  border-white bg-white px-8 py-3 text-green-50
-  }
-  .btn_white_text  { 
-    @apply  border-white bg-white px-8 py-3 text-gray-90
-  }
-  .btn_green  { 
-    @apply  border-green-50 bg-green-50 px-8 py-5 text-white
-  }
-  .btn_dark_green { 
-    @apply  bg-green-90 px-8 py-4 text-white transition-all hover:bg-black
-  }
-  .btn_dark_green_outline  { 
-    @apply border-gray-20 bg-green-90 px-8 py-5 text-white
-  }
-  
-  .max-container {
-    @apply mx-auto max-w-[1440px];
-  }
-
-  .padding-container {
-    @apply px-6 lg:px-20 3xl:px-0;
-  }
-
-  .flexCenter {
-    @apply flex items-center justify-center;
-  }
-
-  .flexBetween {
-    @apply flex items-center justify-between;
-  }
-
-  .flexStart {
-    @apply flex items-center justify-start;
-  }
-
-  .flexEnd {
-    @apply flex items-center justify-end;
-  }
-
-  /* FONTS */
-  .regular-64 {
-    @apply text-[64px] font-[400] leading-[120%];
-  }
-
-  .regular-40 {
-    @apply text-[40px] font-[400] leading-[120%];
-  }
-
-  .regular-32 {
-    @apply text-[32px] font-[400];
-  }
-
-  .regular-24 {
-    @apply text-[24px] font-[400];
-  }
-
-  .regular-20 {
-    @apply text-[20px] font-[400];
-  }
-
-  .regular-18 {
-    @apply text-[18px] font-[400];
-  }
-
-  .regular-16 {
-    @apply text-[16px] font-[400];
-  }
-
-  .regular-14 {
-    @apply text-[14px] font-[400];
-  }
-
-  .medium-14 {
-    @apply text-[14px] font-[600];
-  }
-
-  .bold-88 {
-    @apply text-[88px] font-[700] leading-[120%];
-  }
-
-  .bold-64 {
-    @apply text-[64px] font-[700] leading-[120%];
-  }
-
-  .bold-52 {
-    @apply text-[52px] font-[700] leading-[120%];
-  }
-
-  .bold-40 {
-    @apply text-[40px] font-[700] leading-[120%];
-  }
-
-  .bold-32 {
-    @apply text-[32px] font-[700] leading-[120%];
-  }
-
-  .bold-20 {
-    @apply text-[20px] font-[700];
-  }
-
-  .bold-18 {
-    @apply text-[18px] font-[700];
-  }
-
-  .bold-16 {
-    @apply text-[16px] font-[700];
-  }
-
-  /* Hero */
-  .hero-map {
-    @apply absolute right-0 top-0 h-screen w-screen bg-pattern-2 bg-cover bg-center md:-right-28 xl:-top-60;
-  }
-
-  /* Camp */
-  .camp-quote {
-    @apply absolute -right-6 bottom-4 w-[140px] lg:bottom-10 xl:-right-8 xl:w-[186px] 3xl:right-0;
-  }
-
-  /* Feature */
-  .feature-phone {
-    @apply absolute top-[13%] z-10 hidden max-w-[1500px] rotate-[15deg] md:-left-16 lg:flex  3xl:left-20;
-  }
-
-  /* Get App */
-  .get-app {
-    @apply max-container relative flex w-full  flex-col justify-between gap-32 overflow-hidden bg-green-90 bg-pattern bg-cover bg-center bg-no-repeat px-6 py-12 text-white sm:flex-row sm:gap-12 sm:py-24 lg:px-20 xl:max-h-[598px] 2xl:rounded-5xl;
-  }
-}
-
-/* Hide scrollbar for Chrome, Safari and Opera */
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Hide scrollbar for IE, Edge and Firefox */
-.hide-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
-```
-
-</details>
-
-<details>
-<summary><code>tailwind.config.ts</code></summary>
-
-```typescript
-/** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
-  theme: {
-    extend: {
-      colors: {
-        green: {
-          50: '#30AF5B',
-          90: '#292C27',
-        },
-        gray: {
-          10: '#EEEEEE',
-          20: '#A2A2A2',
-          30: '#7B7B7B',
-          50: '#585858',
-          90: '#141414',
-        },
-        orange: {
-          50: '#FF814C',
-        },
-        blue: {
-          70: '#021639',
-        },
-        yellow: {
-          50: '#FEC601',
-        },
-      },
-      backgroundImage: {
-        'bg-img-1': "url('/img-1.png')",
-        'bg-img-2': "url('/img-2.png')",
-        'feature-bg': "url('/feature-bg.png')",
-        pattern: "url('/pattern.png')",
-        'pattern-2': "url('/pattern-bg.png')",
-      },
-      screens: {
-        xs: '400px',
-        '3xl': '1680px',
-        '4xl': '2200px',
-      },
-      maxWidth: {
-        '10xl': '1512px',
-      },
-      borderRadius: {
-        '5xl': '40px',
-      },
-    },
-  },
-  plugins: [],
-};
-```
-
-</details>
-
-## <a name="links">🔗 Links</a>
-
-Assets used in the project are here [here](https://drive.google.com/file/d/10bwdMeLAl7scTjrorqtG3v2Z6b4b7S-w/view?usp=sharing)
-
-## <a name="more">🚀 More</a>
-
-**Advance your skills with Next.js 14 Pro Course**
-
-Enjoyed creating this project? Dive deeper into our PRO courses for a richer learning adventure. They're packed with detailed explanations, cool features, and exercises to boost your skills. Give it a go!
-
-<a href="https://jsmastery.pro/next14" target="_blank">
-<img src="https://github.com/sujatagunale/EasyRead/assets/151519281/557837ce-f612-4530-ab24-189e75133c71" alt="Project Banner">
-</a>
-
-<br />
-<br />
-
-**Accelerate your professional journey with the Expert Training program**
-
-And if you're hungry for more than just a course and want to understand how we learn and tackle tech challenges, hop into our personalized masterclass. We cover best practices, different web skills, and offer mentorship to boost your confidence. Let's learn and grow together!
-
-<a href="https://www.jsmastery.pro/masterclass" target="_blank">
-<img src="https://github.com/sujatagunale/EasyRead/assets/151519281/fed352ad-f27b-400d-9b8f-c7fe628acb84" alt="Project Banner">
-</a>
-
-#
+- **Static export only applies to production builds.** In Next 13.5, dev mode with export enabled wrongly reports the dynamic blog routes as missing `generateStaticParams()`.
+- **Windows path casing.** Run `npm run build` from a path with an uppercase drive letter (`C:\...`). Next 13.5 fails to find the dynamic blog routes with a lowercase `c:\`.
+- **Base path.** `next/link` adds the base path automatically. Plain `<a>`, `<img>` and CSS URLs must go through `asset()` from `lib/site.ts`.
+- **Images are not optimised at build time.** Photos are served from pre-resized copies in `public/photos/` (`-800.jpg` and `-1600.jpg`) through the `Photo` component. To add a photo, put the original in `public/`, create both sizes, register it in `lib/photos.ts`, and add it to `GALLERY` in `data/site.ts` if it should appear in the gallery.
+- **`public/builder-preview.jpg`** is a real render from the builder, used on the home page. Regenerate it with `scripts/qa/capture-preview.mjs` after model changes.
+- **Booking policies live in one place** (`constants/index.ts`). Proposal and birthday bookings use separate cancellation terms, controlled by `SPECIAL_TERMS_PACKAGE_IDS`. No rule has been invented for situations the business hasn't defined.
+- **Journal articles** are TypeScript files in `content/blog/`, registered in `lib/blog.ts`, rendered by `components/blog/ArticleBody.tsx`. Booking links in articles use `bookingHref()` from `lib/blog-types.ts`, which points to `/book`.
+- **Venue details are third-party** and shown as indicative. Waters Edge Resort's ~$80 per person is indicative until confirmed.
+- **Photo locations aren't confirmed**, so captions and alt text describe the setup without naming a venue.
+- **Reviews.** The only public review (Instagram) is summarised and linked, not quoted, until the business confirms permission. No testimonials are invented.
+- **Contact email** stays unpublished until the business confirms which address is monitored. Set `BUSINESS.email` in `constants/index.ts` and it appears in the footer and on `/contact`.
+- **Logo files.** `logo-inverse-208x46.png` (dark tagline) is for light backgrounds; `logo-default-208x46.png` is for dark backgrounds. A larger or SVG logo would look sharper in the header.
